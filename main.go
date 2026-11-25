@@ -87,6 +87,10 @@ func main() {
 		handlerSingleChirpResponse(w, r, apiCfg)
 	})
 
+	serveMux.HandleFunc("POST /api/refresh", func(w http.ResponseWriter, r *http.Request) {
+		handlerRefresh(w, r, apiCfg)
+	})
+
 	server := &http.Server{
 		Addr:         ":8080",
 		Handler:      serveMux,
