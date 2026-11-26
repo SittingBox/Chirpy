@@ -71,6 +71,10 @@ func main() {
 		handlerCreateUser(w, r, apiCfg)
 	})
 
+	serveMux.HandleFunc("PUT /api/users", func(w http.ResponseWriter, r *http.Request) {
+		handlerUserUpdate(w, r, apiCfg)
+	})
+
 	serveMux.HandleFunc("POST /api/login", func(w http.ResponseWriter, r *http.Request) {
 		handlerLogin(w, r, apiCfg)
 	})
@@ -89,6 +93,10 @@ func main() {
 
 	serveMux.HandleFunc("POST /api/refresh", func(w http.ResponseWriter, r *http.Request) {
 		handlerRefresh(w, r, apiCfg)
+	})
+
+	serveMux.HandleFunc("POST /api/revoke", func(w http.ResponseWriter, r *http.Request) {
+		handlerRevoke(w, r, apiCfg)
 	})
 
 	server := &http.Server{

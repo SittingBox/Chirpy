@@ -5,13 +5,12 @@ import (
 	"time"
 
 	"github.com/SittingBox/Chirpy/internal/auth"
-	"github.com/SittingBox/Chirpy/internal/database"
 )
 
 func handlerRefresh(w http.ResponseWriter, r *http.Request, cfg *apiConfig) {
 	token, err := auth.GetBearerToken(r.Header)
 	if err != nil {
-		respondWithError(w, http.StatusInternalServerError, "Error verifying token")
+		respondWithError(w, http.StatusUnauthorized, "Error verifying token")
 		return
 	}
 	user, err := cfg.dbQueries.GetUserFromRefreshToken(r.Context(), token)
@@ -20,17 +19,9 @@ func handlerRefresh(w http.ResponseWriter, r *http.Request, cfg *apiConfig) {
 		return
 	}
 
-	newToken := auth.MakeRefreshToken()
-
-	saveToken := database.SaveRefreshTokenToDBParams{
-		Token:     newToken,
-		UserID:    user.ID,
-		ExpiresAt: time.Now().AddDate(0, 0, 60),
-	}
-
-	_, err = cfg.dbQueries.SaveRefreshTokenToDB(r.Context(), saveToken)
+	newToken, err := auth.MakeJWT(user.ID, cfg.secret, time.Hour)
 	if err != nil {
-		respondWithError(w, http.StatusInternalServerError, "Internal Error")
+		respondWithError(w, http.StatusInternalServerError, "Internal server Error")
 		return
 	}
 
