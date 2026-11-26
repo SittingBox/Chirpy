@@ -57,8 +57,6 @@ func main() {
 
 	serveMux.Handle("/assets/", http.FileServer(http.Dir("")))
 
-	serveMux.HandleFunc("GET /api/healthz", handlerHealthz)
-
 	serveMux.HandleFunc("GET /admin/metrics", func(w http.ResponseWriter, r *http.Request) {
 		handlerMetrics(w, apiCfg)
 	})
@@ -66,6 +64,8 @@ func main() {
 	serveMux.HandleFunc("POST /admin/reset", func(w http.ResponseWriter, r *http.Request) {
 		handlerReset(w, r, apiCfg)
 	})
+
+	serveMux.HandleFunc("GET /api/healthz", handlerHealthz)
 
 	serveMux.HandleFunc("POST /api/users", func(w http.ResponseWriter, r *http.Request) {
 		handlerCreateUser(w, r, apiCfg)
@@ -89,6 +89,10 @@ func main() {
 
 	serveMux.HandleFunc("GET /api/chirps/{chirpID}", func(w http.ResponseWriter, r *http.Request) {
 		handlerSingleChirpResponse(w, r, apiCfg)
+	})
+
+	serveMux.HandleFunc("DELETE /api/chirps/{chirpID}", func(w http.ResponseWriter, r *http.Request) {
+		handlerDeleteChirp(w, r, apiCfg)
 	})
 
 	serveMux.HandleFunc("POST /api/refresh", func(w http.ResponseWriter, r *http.Request) {
