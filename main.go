@@ -19,6 +19,7 @@ type apiConfig struct {
 	dbQueries      *database.Queries
 	platform       string
 	secret         string
+	polkaKey       string
 }
 
 func main() {
@@ -43,10 +44,16 @@ func main() {
 		log.Fatal("Platform must be set")
 	}
 
+	polkaKey := os.Getenv("POLKA_KEY")
+	if polkaKey == "" {
+		log.Fatal("Apikey must be set")
+	}
+
 	apiCfg := &apiConfig{
 		dbQueries: dbQueries,
 		platform:  platform,
 		secret:    secret,
+		polkaKey:  polkaKey,
 	}
 
 	serveMux := http.NewServeMux()
