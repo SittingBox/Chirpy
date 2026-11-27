@@ -103,6 +103,10 @@ func main() {
 		handlerRevoke(w, r, apiCfg)
 	})
 
+	serveMux.HandleFunc("POST /api/polka/webhooks", func(w http.ResponseWriter, r *http.Request) {
+		handlerUpdateToChirpyRed(w, r, apiCfg)
+	})
+
 	server := &http.Server{
 		Addr:         ":8080",
 		Handler:      serveMux,

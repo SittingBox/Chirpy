@@ -20,7 +20,7 @@ VALUES(
     $1,
     $2
 )
-RETURNING id, created_at, updated_at, email, hashed_passwords
+RETURNING id, created_at, updated_at, email, hashed_passwords, is_chirpy_red
 `
 
 type CreateUserParams struct {
@@ -37,12 +37,13 @@ func (q *Queries) CreateUser(ctx context.Context, arg CreateUserParams) (User, e
 		&i.UpdatedAt,
 		&i.Email,
 		&i.HashedPasswords,
+		&i.IsChirpyRed,
 	)
 	return i, err
 }
 
 const login = `-- name: Login :one
-SELECT id, created_at, updated_at, email, hashed_passwords 
+SELECT id, created_at, updated_at, email, hashed_passwords, is_chirpy_red 
 FROM users
 WHERE email = $1
 `
@@ -56,6 +57,7 @@ func (q *Queries) Login(ctx context.Context, email string) (User, error) {
 		&i.UpdatedAt,
 		&i.Email,
 		&i.HashedPasswords,
+		&i.IsChirpyRed,
 	)
 	return i, err
 }
@@ -73,7 +75,7 @@ const updateUser = `-- name: UpdateUser :one
 UPDATE users
 SET hashed_passwords = $1, email = $2, updated_at = NOW()
 WHERE id = $3
-RETURNING id, created_at, updated_at, email, hashed_passwords
+RETURNING id, created_at, updated_at, email, hashed_passwords, is_chirpy_red
 `
 
 type UpdateUserParams struct {
@@ -91,6 +93,7 @@ func (q *Queries) UpdateUser(ctx context.Context, arg UpdateUserParams) (User, e
 		&i.UpdatedAt,
 		&i.Email,
 		&i.HashedPasswords,
+		&i.IsChirpyRed,
 	)
 	return i, err
 }

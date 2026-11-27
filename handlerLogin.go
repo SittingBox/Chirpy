@@ -62,6 +62,7 @@ func handlerLogin(w http.ResponseWriter, r *http.Request, cfg *apiConfig) {
 		CreatedAt    time.Time `json:"created_at"`
 		UpdatedAt    time.Time `json:"updated_at"`
 		Email        string    `json:"email"`
+		IsChirpyRed  bool      `json:"is_chirpy_red"`
 		Token        string    `json:"token"`
 		RefreshToken string    `json:"refresh_token"`
 	}
@@ -71,6 +72,7 @@ func handlerLogin(w http.ResponseWriter, r *http.Request, cfg *apiConfig) {
 		CreatedAt:    loginUser.CreatedAt,
 		UpdatedAt:    loginUser.UpdatedAt,
 		Email:        loginUser.Email,
+		IsChirpyRed:  loginUser.IsChirpyRed,
 		Token:        token,
 		RefreshToken: refreshToken,
 	}
